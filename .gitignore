@@ -1,5 +1,7 @@
-backend/data/
 *.db
 *.db
-backend/data/
 *.sqlite3
+
+backend/data/chroma_db/
+backend/data/database/
+*.bin

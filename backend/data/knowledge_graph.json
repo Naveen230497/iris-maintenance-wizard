@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {"id": "sym_vibration", "type": "Symptom", "name": "High Vibration"},
+    {"id": "sym_temperature", "type": "Symptom", "name": "Abnormal Temperature"},
+    {"id": "sym_pressure", "type": "Symptom", "name": "Low Pressure"},
+    {"id": "sym_noise", "type": "Symptom", "name": "Unusual Noise"},
+    {"id": "fault_bearing", "type": "Fault", "name": "Bearing Failure"},
+    {"id": "fault_misalignment", "type": "Fault", "name": "Shaft Misalignment"},
+    {"id": "fault_leak", "type": "Fault", "name": "Fluid Leakage"},
+    {"id": "fault_lubrication", "type": "Fault", "name": "Lubrication Failure"},
+    {"id": "cause_fatigue", "type": "Cause", "name": "Metal Fatigue / Crack"},
+    {"id": "cause_wear", "type": "Cause", "name": "Normal Wear and Tear"},
+    {"id": "cause_seal", "type": "Cause", "name": "Seal Degradation"}
+  ],
+  "edges": [
+    {"source": "sym_vibration", "target": "fault_bearing", "relation": "indicates_fault", "weight": 0.8},
+    {"source": "sym_vibration", "target": "fault_misalignment", "relation": "indicates_fault", "weight": 0.6},
+    {"source": "sym_temperature", "target": "fault_bearing", "relation": "indicates_fault", "weight": 0.7},
+    {"source": "sym_temperature", "target": "fault_lubrication", "relation": "indicates_fault", "weight": 0.85},
+    {"source": "sym_pressure", "target": "fault_leak", "relation": "indicates_fault", "weight": 0.9},
+    {"source": "sym_noise", "target": "fault_bearing", "relation": "indicates_fault", "weight": 0.75},
+    {"source": "fault_bearing", "target": "cause_fatigue", "relation": "caused_by", "weight": 0.5},
+    {"source": "fault_bearing", "target": "cause_wear", "relation": "caused_by", "weight": 0.8},
+    {"source": "fault_misalignment", "target": "cause_wear", "relation": "caused_by", "weight": 0.4},
+    {"source": "fault_leak", "target": "cause_seal", "relation": "caused_by", "weight": 0.9}
+  ]
+}
