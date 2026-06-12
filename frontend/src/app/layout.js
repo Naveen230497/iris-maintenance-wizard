@@ -16,7 +16,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async={false}></script>
       </head>
       <body className={inter.className} suppressHydrationWarning>
         <ConsoleFilter />
