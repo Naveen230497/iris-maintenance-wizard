@@ -51,7 +51,19 @@ function ChatContent() {
       margin:       10,
       filename:     `iris_report_${Date.now()}.pdf`,
       image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true },
+      html2canvas:  { 
+        scale: 2, 
+        useCORS: true,
+        onclone: (clonedDoc) => {
+          const styles = clonedDoc.querySelectorAll('style');
+          styles.forEach(s => {
+            if (s.innerHTML) {
+              // Strip any CSS property that uses oklch/lab functions before html2canvas parses it
+              s.innerHTML = s.innerHTML.replace(/[a-zA-Z0-9-]+\s*:[^;}]*(?:oklch|lab|oklab|lch)\([^;}]*(?=;|})/gi, '');
+            }
+          });
+        }
+      },
       jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
     
