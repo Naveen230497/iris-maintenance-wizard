@@ -11,7 +11,7 @@ from backend.utils.database import get_db_connection, init_db
 
 def generate_equipment(cursor):
     # Tuple format: (id, name, type, loc, sub_loc, crit, install, last_maint, mfg, model, kw, rpm, health, status, downtime_cost/hr, base_repair_cost)
-       equipment_data = [
+    equipment_data = [
         ('BF-BLWR-001', 'Blast Furnace Turbo Blower', 'blower', 'Blast Furnace', 'BF1', 'critical', '2015-06-15', '2025-11-20', 'Siemens', 'TB-5000', 5000.0, 3600.0, 95.0, 'critical', 4100000.0, 840000.0),
         ('SMS-CAS-001', 'CAS-OB Station Motor', 'motor', 'Steel Melting Shop', 'CAS-1', 'high', '2018-03-10', '2026-01-15', 'ABB', 'M3BP', 250.0, 1480.0, 92.0, 'ok', 1500000.0, 250000.0),
         ('HSM-RM-001', 'Roughing Mill Main Drive', 'motor', 'Hot Strip Mill', 'Roughing Area', 'critical', '2010-09-01', '2025-12-05', 'GE', 'MD-800', 8000.0, 400.0, 88.0, 'ok', 2500000.0, 600000.0),
