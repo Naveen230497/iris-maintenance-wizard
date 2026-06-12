@@ -266,4 +266,6 @@ class OrchestratorAgent:
             error_response = {
                 "message": f"⚠️ **AI Engine Paused:** The free-tier AI API is currently rate-limited due to high traffic. \n\n*(Hackathon Note: The application is running perfectly, but the external LLM provider limits rapid consecutive requests on free accounts. Please wait 10 seconds and try your request again!)*"
             }
-            yield f"data: {json
+            yield f"data: {json.dumps({'type': 'result', 'data': error_response})}\n\n"
+
+orchestrator = OrchestratorAgent()
