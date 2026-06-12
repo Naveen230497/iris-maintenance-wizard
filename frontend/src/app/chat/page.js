@@ -73,14 +73,15 @@ function ChatContent() {
     
     const allElements = clone.querySelectorAll('*');
     allElements.forEach(el => {
-      if (!el.className.includes('text-emerald-400') && 
-          !el.className.includes('text-blue-400') &&
-          !el.className.includes('text-amber-400') &&
-          !el.className.includes('text-red-400') &&
-          !el.className.includes('text-gray-500')) {
+      const className = el.getAttribute('class') || '';
+      if (!className.includes('text-emerald-400') && 
+          !className.includes('text-blue-400') &&
+          !className.includes('text-amber-400') &&
+          !className.includes('text-red-400') &&
+          !className.includes('text-gray-500')) {
         el.style.color = '#000';
       }
-      if (el.className.includes('bg-gray-900')) {
+      if (className.includes('bg-gray-900')) {
         el.style.backgroundColor = '#f3f4f6';
         el.style.border = '1px solid #e5e7eb';
       }
