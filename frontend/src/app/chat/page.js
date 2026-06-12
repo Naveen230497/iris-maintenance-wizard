@@ -74,17 +74,35 @@ function ChatContent() {
     const allElements = clone.querySelectorAll('*');
     allElements.forEach(el => {
       const className = el.getAttribute('class') || '';
-      if (!className.includes('text-emerald-400') && 
-          !className.includes('text-blue-400') &&
-          !className.includes('text-amber-400') &&
-          !className.includes('text-red-400') &&
-          !className.includes('text-gray-500')) {
-        el.style.color = '#000';
+      
+      // html2canvas crashes when it encounters Tailwind v4's oklch() colors.
+      // We force safe standard hex/rgb inline styles for all colors to bypass this.
+      let textColor = '#000000';
+      let bgColor = '';
+      
+      if (className.includes('text-emerald-400')) textColor = '#10b981';
+      else if (className.includes('text-blue-400')) textColor = '#3b82f6';
+      else if (className.includes('text-amber-400')) textColor = '#f59e0b';
+      else if (className.includes('text-red-400')) textColor = '#ef4444';
+      else if (className.includes('text-gray-500')) textColor = '#6b7280';
+      
+      if (className.includes('bg-gray-900') || className.includes('bg-gray-800') || className.includes('bg-gray-700')) {
+        bgColor = '#f3f4f6';
+      } else if (className.includes('bg-emerald-500/20')) {
+        bgColor = '#d1fae5';
+      } else if (className.includes('bg-blue-500/20')) {
+        bgColor = '#dbeafe';
+      } else if (className.includes('bg-red-500/20')) {
+        bgColor = '#fee2e2';
+      } else if (className.includes('bg-amber-500/20')) {
+        bgColor = '#fef3c7';
       }
-      if (className.includes('bg-gray-900')) {
-        el.style.backgroundColor = '#f3f4f6';
-        el.style.border = '1px solid #e5e7eb';
-      }
+      
+      el.style.color = textColor;
+      if (bgColor) el.style.backgroundColor = bgColor;
+      el.style.borderColor = '#e5e7eb';
+      el.style.boxShadow = 'none';
+      
       if (el.tagName && el.tagName.toLowerCase() === 'button') {
         el.style.display = 'none';
       }
