@@ -13,13 +13,13 @@ def generate_equipment(cursor):
     # Tuple format: (id, name, type, loc, sub_loc, crit, install, last_maint, mfg, model, kw, rpm, health, status, downtime_cost/hr, base_repair_cost)
     equipment_data = [
         ('BF-BLWR-001', 'Blast Furnace Turbo Blower', 'blower', 'Blast Furnace', 'BF1', 'critical', '2015-06-15', '2025-11-20', 'Siemens', 'TB-5000', 5000.0, 3600.0, 95.0, 'critical', 4100000.0, 840000.0),
-        ('SMS-CAS-001', 'CAS-OB Station Motor', 'motor', 'Steel Melting Shop', 'CAS-1', 'high', '2018-03-10', '2026-01-15', 'ABB', 'M3BP', 250.0, 1480.0, 92.0, 'ok', 1500000.0, 250000.0),
-        ('HSM-RM-001', 'Roughing Mill Main Drive', 'motor', 'Hot Strip Mill', 'Roughing Area', 'critical', '2010-09-01', '2025-12-05', 'GE', 'MD-800', 8000.0, 400.0, 88.0, 'ok', 2500000.0, 600000.0),
+        ('SMS-CAS-001', 'CAS-OB Station Motor', 'motor', 'Steel Melting Shop', 'CAS-1', 'high', '2018-03-10', '2026-01-15', 'ABB', 'M3BP', 250.0, 1480.0, 92.0, 'running', 1500000.0, 250000.0),
+        ('HSM-RM-001', 'Roughing Mill Main Drive', 'motor', 'Hot Strip Mill', 'Roughing Area', 'critical', '2010-09-01', '2025-12-05', 'GE', 'MD-800', 8000.0, 400.0, 88.0, 'running', 2500000.0, 600000.0),
         ('HSM-FM-003', 'Finishing Mill Stand #3 Motor', 'motor', 'Hot Strip Mill', 'Finishing Area', 'critical', '2012-04-20', '2026-02-28', 'Siemens', 'SIMOTICS', 6000.0, 800.0, 96.0, 'warning', 1250000.0, 450000.0),
-        ('HSM-COL-001', 'Coiler Hydraulic System', 'hydraulic_system', 'Hot Strip Mill', 'Coiler Area', 'high', '2016-11-11', '2026-03-10', 'Rexroth', 'HPU-100', 150.0, 1450.0, 85.0, 'ok', 800000.0, 150000.0),
-        ('CRM-PL-001', 'Pickling Line Acid Pump', 'pump', 'Cold Rolling Mill', 'Pickling Area', 'medium', '2020-02-15', '2026-04-05', 'Flowserve', 'Mark 3', 75.0, 2900.0, 98.0, 'ok', 500000.0, 85000.0),
-        ('COB-PH-002', 'Coke Oven Pusher Hydraulic', 'hydraulic_system', 'Coke Oven Battery', 'Battery 2', 'high', '2014-08-25', '2025-10-10', 'Parker', 'PCH-200', 120.0, 1450.0, 90.0, 'ok', 1800000.0, 320000.0),
-        ('PP-TG-001', 'Turbo Generator Set', 'generator', 'Power Plant', 'TG1', 'critical', '2008-05-30', '2025-12-20', 'BHEL', 'TG-120MW', 120000.0, 3000.0, 94.0, 'ok', 3500000.0, 1200000.0)
+        ('HSM-COL-001', 'Coiler Hydraulic System', 'hydraulic_system', 'Hot Strip Mill', 'Coiler Area', 'high', '2016-11-11', '2026-03-10', 'Rexroth', 'HPU-100', 150.0, 1450.0, 85.0, 'running', 800000.0, 150000.0),
+        ('CRM-PL-001', 'Pickling Line Acid Pump', 'pump', 'Cold Rolling Mill', 'Pickling Area', 'medium', '2020-02-15', '2026-04-05', 'Flowserve', 'Mark 3', 75.0, 2900.0, 98.0, 'running', 500000.0, 85000.0),
+        ('COB-PH-002', 'Coke Oven Pusher Hydraulic', 'hydraulic_system', 'Coke Oven Battery', 'Battery 2', 'high', '2014-08-25', '2025-10-10', 'Parker', 'PCH-200', 120.0, 1450.0, 90.0, 'running', 1800000.0, 320000.0),
+        ('PP-TG-001', 'Turbo Generator Set', 'generator', 'Power Plant', 'TG1', 'critical', '2008-05-30', '2025-12-20', 'BHEL', 'TG-120MW', 120000.0, 3000.0, 94.0, 'running', 3500000.0, 1200000.0)
     ]
     cursor.executemany('''
         INSERT OR REPLACE INTO equipment (equipment_id, name, equipment_type, location, sub_location, criticality, install_date, last_maintenance, manufacturer, model_number, rated_power_kw, rated_speed_rpm, health_score, status, downtime_cost_per_hour, base_repair_cost)
