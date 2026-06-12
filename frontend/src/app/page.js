@@ -20,8 +20,8 @@ export default function Dashboard() {
 
   useEffect(() => {
     Promise.all([
-      fetchWithAuth(`${API_URL}/equipment`).then(r => r.json()),
-      fetchWithAuth(`${API_URL}/alerts`).then(r => r.json())
+      fetchWithAuth(`${API_URL}/equipment/`).then(r => r.json()),
+      fetchWithAuth(`${API_URL}/alerts/`).then(r => r.json())
     ]).then(([eqData, alertData]) => {
       setEquipment(eqData);
       setAlerts(alertData);

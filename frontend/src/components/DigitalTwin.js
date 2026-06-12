@@ -224,17 +224,21 @@ export default function DigitalTwin() {
 
   // Generate flow pipes dynamically from backend dependencies
   const FLOW_PIPES = [];
-  Object.entries(machines).forEach(([id, data]) => {
-     data.cascade.forEach(dep => {
-         if (machines[dep.id]) {
-            FLOW_PIPES.push({
-               from: data.pos,
-               to: machines[dep.id].pos,
-               status: data.status
-            });
-         }
-     });
-  });
+  if (machines && typeof machines === 'object' && !machines.detail) {
+    Object.entries(machines).forEach(([id, data]) => {
+       if (data && Array.isArray(data.cascade)) {
+         data.cascade.forEach(dep => {
+             if (machines[dep.id]) {
+                FLOW_PIPES.push({
+                   from: data.pos,
+                   to: machines[dep.id].pos,
+                   status: data.status
+                });
+             }
+         });
+       }
+    });
+  }
 
   return (
     <div style={{ display: 'flex', height: '600px', background: 'rgba(17, 24, 39, 0.8)', borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
