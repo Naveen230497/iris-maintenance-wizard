@@ -23,8 +23,14 @@ export default function Dashboard() {
       fetchWithAuth(`${API_URL}/equipment/`).then(r => r.json()),
       fetchWithAuth(`${API_URL}/alerts/`).then(r => r.json())
     ]).then(([eqData, alertData]) => {
-      setEquipment(eqData);
-      setAlerts(alertData);
+      if (eqData && !Array.isArray(eqData)) {
+         throw new Error(eqData.detail || "Invalid equipment data received");
+      }
+      if (alertData && !Array.isArray(alertData)) {
+         throw new Error(alertData.detail || "Invalid alert data received");
+      }
+      setEquipment(eqData || []);
+      setAlerts(alertData || []);
       setLoading(false);
       setError(null);
     }).catch(e => {
