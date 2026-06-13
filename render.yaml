@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: iris-backend
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: IRIS_MODE
+        value: simulation
+      - key: ANONYMIZED_TELEMETRY
+        value: "False"
+      - key: API_SECRET_KEY
+        value: demo-secret-key-123
