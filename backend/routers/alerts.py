@@ -3,6 +3,7 @@ from ..utils.database import get_db
 
 router = APIRouter(tags=["alerts"])
 
+@router.get("")
 @router.get("/")
 def list_alerts(limit: int = 50, offset: int = 0):
     with get_db() as conn:

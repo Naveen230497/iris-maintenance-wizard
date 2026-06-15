@@ -5,6 +5,7 @@ import json
 
 router = APIRouter(tags=["reports"])
 
+@router.get("")
 @router.get("/")
 def list_reports(limit: int = 10, offset: int = 0):
     with get_db() as conn:

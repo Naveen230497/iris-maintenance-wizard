@@ -3,6 +3,7 @@ from ..utils.database import get_db
 
 router = APIRouter(tags=["equipment"])
 
+@router.get("")
 @router.get("/")
 def list_equipment(limit: int = 100, offset: int = 0):
     with get_db() as conn:

@@ -1,0 +1,13 @@
+.git/
+.gitignore
+frontend/
+frontend_copy/
+**/node_modules/
+**/.next/
+out.txt
+*.pyc
+**/__pycache__/
+
+backend/data/*.db
+backend/data/database/*.db
+backend/data/chroma_db/

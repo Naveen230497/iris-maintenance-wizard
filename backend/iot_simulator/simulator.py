@@ -1,6 +1,6 @@
 import asyncio
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from .profiles import EQUIPMENT_PROFILES, generate_reading
 from ..agents.sentinel import sentinel
 
@@ -60,7 +60,7 @@ class IoTSimulator:
                             "sensor": sensor_name,
                             "value": round(val, 2),
                             "unit": sensor_config["unit"],
-                            "timestamp": datetime.now().isoformat()
+                            "timestamp": datetime.now(timezone.utc).isoformat()
                         }
                         
                         readings_to_insert.append((f"{eq_id}-{sensor_name}", eq_id, reading["timestamp"], round(val, 2)))
