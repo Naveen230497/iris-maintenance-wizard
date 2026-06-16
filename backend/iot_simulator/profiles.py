@@ -84,12 +84,13 @@ def generate_reading(eq_id, sensor_name, config, current_time):
             val += (corr_val - corr_base) * 0.1
             
     # Synthetic Alert Diversity Injection
-    # 1 in 1000 chance of a 'warning' spike (Z ~ 4.0)
-    # 1 in 2000 chance of a 'high' spike (Z ~ 4.5)
+    # Cranked up for hackathon evaluation:
+    # ~2% chance of a critical spike (Z ~ 6.0)
+    # ~5% chance of a warning spike (Z ~ 4.0)
     roll = random.random()
-    if roll < 0.0005:  # High severity spike
-        val += config["std"] * 4.5
-    elif roll < 0.0015:  # Warning severity spike
+    if roll < 0.02:  # High severity spike
+        val += config["std"] * 6.0
+    elif roll < 0.05:  # Warning severity spike
         val += config["std"] * 4.0
             
     _generated_cache[f"{eq_id}_{sensor_name}"] = val
