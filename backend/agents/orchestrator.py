@@ -149,6 +149,19 @@ class OrchestratorAgent:
         history = self._get_history(session_id)
         safe_context = equipment_context or {}
         
+        if query.strip() == "Trigger synthetic failure on BF-BLWR-001":
+            try:
+                with get_db() as conn:
+                    cursor = conn.cursor()
+                    cursor.execute('''
+                        INSERT INTO alerts (alert_id, equipment_id, sensor_id, timestamp, alert_type, severity, title, description, sensor_value, anomaly_score, status)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ''', (str(uuid.uuid4()), "BF-BLWR-001", "BF-BLWR-001-vibration_de", datetime.now(timezone.utc).isoformat(), "anomaly", "critical", "Synthetic Failure Triggered", "Manual failure triggered for demonstration purposes.", 99.9, 0.99, "active"))
+                    conn.commit()
+                yield f"data: {json.dumps({'type': 'thought', 'agent': 'Orchestrator', 'message': 'Synthetic failure injected into database.'})}\n\n"
+            except Exception as e:
+                pass
+        
         try:
             yield f"data: {json.dumps({'type': 'thought', 'agent': 'Orchestrator', 'message': 'Classifying intent and extracting context...'})}\n\n"
             await asyncio.sleep(0.1)
