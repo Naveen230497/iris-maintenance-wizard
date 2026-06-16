@@ -57,7 +57,7 @@ export default function Dashboard() {
            return next;
          });
       } else if (msg.type === 'alert') {
-         setAlerts(prev => [msg.data, ...prev].slice(0, 10));
+         setAlerts(prev => [msg.data, ...prev].slice(0, 100));
          if (msg.data.severity === 'critical') {
              setSmsData(msg.data);
              setShowSMS(true);
